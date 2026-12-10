@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef61032f178f7ec4b8d67ec23879dc5e, type: 3}
+  m_Name: Item_TestValuable
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonItemData
+  itemId: item_scrap
+  displayName:
+    m_TableReference:
+      m_TableCollectionName: 
+      m_TableCollectionNameGuid: 00000000000000000000000000000000
+    m_LocaleOverride:
+      m_Code: 
+    m_EnableFallback: 1
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_LocalVariables:
+      m_Variables: []
+  quotaValue: 25
+  icon: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
+  worldSprite: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
+  references:
+    version: 2
+    RefIds: []

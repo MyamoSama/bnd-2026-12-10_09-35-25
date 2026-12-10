@@ -1,0 +1,12 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Label text="Label" data-source="project://database/Assets/_Game/Data/State_FloorProgress.asset?fileID=11400000&amp;guid=3c4fb2fcfb4a544418e1f38de4f75556&amp;type=2#State_FloorProgress">
+        <Bindings>
+            <ui:DataBinding property="text" data-source-path="FloorDisplayText" binding-mode="ToTarget"/>
+        </Bindings>
+    </ui:Label>
+    <ui:Label text="Label" data-source="project://database/Assets/_Game/Data/State_RunQuota.asset?fileID=11400000&amp;guid=efd8902e074f16c4a9ac2583f09e27f9&amp;type=2#State_RunQuota" data-source-path="">
+        <Bindings>
+            <ui:DataBinding property="text" data-source-path="QuotaDisplayText" binding-mode="ToTarget"/>
+        </Bindings>
+    </ui:Label>
+</ui:UXML>
