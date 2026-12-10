@@ -3,6 +3,26 @@ using UnityEngine;
 
 public class PrisonerState : MonoBehaviour
 {
+    // static = 씬이 바뀌어도 사라지지 않는 "임시 보관함"
+    private static bool hasSavedState;
+    private static float savedHealth;
+    private static int savedCollectedAmount;
+
+    // 게임을 시작할 때마다 보관함을 비웁니다 (이전 플레이의 값이 남지 않게)
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetOnPlayStart()
+    {
+        ResetCarryOver();
+    }
+
+    // 새 런을 시작할 때(예: 사망 후 재시작) 이 함수를 부르면 보관함이 비워집니다
+    public static void ResetCarryOver()
+    {
+        hasSavedState = false;
+        savedHealth = 0f;
+        savedCollectedAmount = 0;
+    }
+
     [Header("기본 설정 데이터 연결")]
     [SerializeField] private PrisonerConfig config;
 
@@ -23,8 +43,26 @@ public class PrisonerState : MonoBehaviour
 
     private void Awake()
     {
-        CurrentHealth = MaxHealth;
-        CollectedAmount = 0;
+        if (hasSavedState)
+        {
+            CurrentHealth = Mathf.Clamp(savedHealth, 0f, MaxHealth);
+            CollectedAmount = savedCollectedAmount;
+        }
+        else
+        {
+            CurrentHealth = MaxHealth;
+            CollectedAmount = 0;
+        }
+
+        Debug.Log($"[PrisonerState] 시작: 체력 {CurrentHealth}, 수집량 {CollectedAmount}");
+    }
+
+    // 층이 바뀌어 이 오브젝트가 사라지기 직전에 현재 값을 보관함에 저장합니다
+    private void OnDisable()
+    {
+        hasSavedState = true;
+        savedHealth = CurrentHealth;
+        savedCollectedAmount = CollectedAmount;
     }
 
     public void SetQuotaTarget(int newTargetAmount)

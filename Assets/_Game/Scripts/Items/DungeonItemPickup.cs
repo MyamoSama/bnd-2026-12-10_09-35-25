@@ -46,8 +46,6 @@ public class DungeonItemPickup : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log($"[Pickup] 충돌 감지: {other.name}, itemData={(itemData != null ? itemData.name : "NULL")}");
-
         if (isCollected || itemData == null)
         {
             return;
@@ -56,7 +54,6 @@ public class DungeonItemPickup : MonoBehaviour
         PrisonerState prisonerState = other.GetComponentInParent<PrisonerState>();
         if (prisonerState == null)
         {
-            Debug.LogWarning($"[Pickup] {other.name}에서 PrisonerState를 찾지 못했습니다.");
             return;
         }
 

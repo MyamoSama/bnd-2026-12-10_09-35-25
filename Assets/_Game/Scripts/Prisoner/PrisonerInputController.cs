@@ -8,10 +8,22 @@ public class PrisonerInputController : MonoBehaviour
     [SerializeField] private bool canControlLocal = true;
 
     private PrisonerMovement movement;
+    private InputAction moveAction;
 
     private void Awake()
     {
         movement = GetComponent<PrisonerMovement>();
+
+        // 프로젝트 전체 액션(InputSystem_Actions)에서 "Player" 그룹의 "Move" 액션을 찾습니다
+        if (InputSystem.actions != null)
+        {
+            moveAction = InputSystem.actions.FindAction("Player/Move");
+        }
+
+        if (moveAction == null)
+        {
+            Debug.LogWarning("[PrisonerInputController] 'Player/Move' 액션을 찾지 못했습니다. Edit > Project Settings > Input System Package에서 프로젝트 전체 액션이 지정돼 있는지 확인하세요.");
+        }
     }
 
     private void Update()
@@ -21,45 +33,13 @@ public class PrisonerInputController : MonoBehaviour
             return;
         }
 
-        if (!canControlLocal)
+        if (!canControlLocal || moveAction == null)
         {
             movement.SetMoveInput(Vector2.zero);
             return;
         }
 
-        Vector2 moveDirection = ReadKeyboardMoveDirection();
-        movement.SetMoveInput(moveDirection);
-    }
-
-    private Vector2 ReadKeyboardMoveDirection()
-    {
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard == null)
-        {
-            return Vector2.zero;
-        }
-
-        float x = 0f;
-        if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed)
-        {
-            x -= 1f;
-        }
-        if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed)
-        {
-            x += 1f;
-        }
-
-        float y = 0f;
-        if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed)
-        {
-            y -= 1f;
-        }
-        if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed)
-        {
-            y += 1f;
-        }
-
-        return new Vector2(x, y);
+        movement.SetMoveInput(moveAction.ReadValue<Vector2>());
     }
 
     public void SetCanControlLocal(bool enabledControl)

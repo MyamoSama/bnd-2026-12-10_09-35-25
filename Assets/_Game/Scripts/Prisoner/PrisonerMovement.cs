@@ -25,12 +25,12 @@ public class PrisonerMovement : MonoBehaviour
     {
         if (!canMove || desiredMoveDirection.sqrMagnitude <= 0.0001f)
         {
+            rb2d.linearVelocity = Vector2.zero;
             return;
         }
 
         Vector2 normalizedDirection = desiredMoveDirection.normalized;
-        Vector2 targetPosition = rb2d.position + normalizedDirection * CurrentMoveSpeed * Time.fixedDeltaTime;
-        rb2d.MovePosition(targetPosition);
+        rb2d.linearVelocity = normalizedDirection * CurrentMoveSpeed;
     }
 
     public void SetMoveInput(Vector2 moveDirection)

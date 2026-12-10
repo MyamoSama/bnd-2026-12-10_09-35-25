@@ -8,7 +8,8 @@ public class FloorTransitionController : MonoBehaviour
     [SerializeField] private RunStateController runStateController;
     [SerializeField] private FloorProgressState floorProgressState;
     [SerializeField] private RunQuotaState runQuotaState;
-    [SerializeField] private Rigidbody2D prisonerRigidbody;
+    [SerializeField] private PrisonerMovement prisonerMovement;
+    [SerializeField] private PrisonerInputController prisonerInputController;
 
     [Header("전환 연출 대기 시간 (초)")]
     [Min(0f)]
@@ -52,10 +53,14 @@ public class FloorTransitionController : MonoBehaviour
     private IEnumerator TransitionToNextFloorRoutine()
     {
         isTransitioning = true;
-
-        if (prisonerRigidbody != null)
+        if (prisonerInputController != null)
         {
-            prisonerRigidbody.linearVelocity = Vector2.zero;
+            prisonerInputController.SetCanControlLocal(false);
+        }
+
+        if (prisonerMovement != null)
+        {
+            prisonerMovement.SetCanMove(false);
         }
 
         yield return new WaitForSeconds(transitionDelaySeconds);

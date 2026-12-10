@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02f81f0a88520f64095072c62ba88e6a, type: 3}
   m_Name: Quota_DefaultConfig
   m_EditorClassIdentifier: Assembly-CSharp::QuotaConfig
-  baseTargetQuota: 100
-  quotaIncreasePerFloor: 50
+  baseTargetQuota: 50
+  quotaIncreasePerFloor: 10

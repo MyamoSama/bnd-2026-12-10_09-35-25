@@ -226,11 +226,6 @@ Transform:
   - {fileID: 1529437003}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &303886892 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 917541069874581724, guid: 14e84da902474384fb011536cac38b09, type: 3}
-  m_PrefabInstance: {fileID: 2876887771989516117}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &447076261
 GameObject:
   m_ObjectHideFlags: 0
@@ -667,7 +662,8 @@ MonoBehaviour:
   runStateController: {fileID: 883143984}
   floorProgressState: {fileID: 11400000, guid: 3c4fb2fcfb4a544418e1f38de4f75556, type: 2}
   runQuotaState: {fileID: 11400000, guid: efd8902e074f16c4a9ac2583f09e27f9, type: 2}
-  prisonerRigidbody: {fileID: 917230360}
+  prisonerMovement: {fileID: 2876887771989516119}
+  prisonerInputController: {fileID: 2876887771989516118}
   transitionDelaySeconds: 1
 --- !u!114 &883143986
 MonoBehaviour:
@@ -683,31 +679,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RunSessionBootstrapper
   floorProgressState: {fileID: 11400000, guid: 3c4fb2fcfb4a544418e1f38de4f75556, type: 2}
   runQuotaState: {fileID: 11400000, guid: efd8902e074f16c4a9ac2583f09e27f9, type: 2}
---- !u!50 &917230360 stripped
-Rigidbody2D:
-  m_CorrespondingSourceObject: {fileID: 3473679063363392005, guid: 14e84da902474384fb011536cac38b09, type: 3}
-  m_PrefabInstance: {fileID: 2876887771989516117}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &917230362 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2380305646450592540, guid: 14e84da902474384fb011536cac38b09, type: 3}
   m_PrefabInstance: {fileID: 2876887771989516117}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &917230368
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 303886892}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dd01c973b7b4821418a0b8530edb2286, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PrisonerState
-  config: {fileID: 11400000, guid: b4e8b982c2133b54da4adfd1041f2f81, type: 2}
-  playerSlotIndex: 0
-  quotaTargetAmount: 100
 --- !u!1 &925029777
 GameObject:
   m_ObjectHideFlags: 0
@@ -10705,6 +10681,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Prisoner_Player
       objectReference: {fileID: 0}
+    - target: {fileID: 1438855801266755368, guid: 14e84da902474384fb011536cac38b09, type: 3}
+      propertyPath: config
+      value: 
+      objectReference: {fileID: 11400000, guid: b4e8b982c2133b54da4adfd1041f2f81, type: 2}
     - target: {fileID: 2380305646450592540, guid: 14e84da902474384fb011536cac38b09, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.09582
@@ -10745,14 +10725,37 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3473679063363392005, guid: 14e84da902474384fb011536cac38b09, type: 3}
+      propertyPath: m_Interpolate
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 917541069874581724, guid: 14e84da902474384fb011536cac38b09, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 917230368}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 14e84da902474384fb011536cac38b09, type: 3}
+--- !u!114 &2876887771989516118 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6497836566269902356, guid: 14e84da902474384fb011536cac38b09, type: 3}
+  m_PrefabInstance: {fileID: 2876887771989516117}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c059105689cee89408c720be340da6c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PrisonerInputController
+--- !u!114 &2876887771989516119 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 476214806025234363, guid: 14e84da902474384fb011536cac38b09, type: 3}
+  m_PrefabInstance: {fileID: 2876887771989516117}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c546c19e203a1eb4fad5b371de103839, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PrisonerMovement
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
