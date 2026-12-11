@@ -24,6 +24,13 @@ public class DungeonItemSpawner : MonoBehaviour
 
     public void SpawnItemsForFloor()
     {
+        // 아이템을 무작위로 만드는 것은 권한이 있는 쪽(1인: 나, 온라인: 서버)만 합니다.
+        // 모든 PC가 각자 만들면 사람마다 아이템 위치가 달라지기 때문입니다.
+        if (!RunAuthority.HasAuthority)
+        {
+            return;
+        }
+
         if (itemPickupPrefab == null || spawnableItems.Count == 0 || spawnPoints.Count == 0)
         {
             Debug.LogWarning("[DungeonItemSpawner] 프리팹, 아이템 데이터, 또는 스폰 위치가 비어 있습니다.");

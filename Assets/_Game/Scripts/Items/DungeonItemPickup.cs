@@ -46,13 +46,15 @@ public class DungeonItemPickup : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (isCollected || itemData == null)
+        // 줍기 판정과 할당량 가산은 권한이 있는 쪽(1인: 나, 온라인: 서버)만 합니다.
+        // 두 명이 동시에 같은 아이템에 닿아도 먼저 처리된 한 명만 가져가도록 isCollected로 막습니다.
+        if (!RunAuthority.HasAuthority || isCollected || itemData == null)
         {
             return;
         }
 
         PrisonerState prisonerState = other.GetComponentInParent<PrisonerState>();
-        if (prisonerState == null)
+        if (prisonerState == null || prisonerState.IsDead)
         {
             return;
         }

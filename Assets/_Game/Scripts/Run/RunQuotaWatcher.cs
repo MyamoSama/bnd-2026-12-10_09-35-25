@@ -17,7 +17,8 @@ public class RunQuotaWatcher : MonoBehaviour
 
     private void Update()
     {
-        if (hasTriggeredQuotaReached || runQuotaState == null)
+        // 목표 달성 여부를 판정하는 것은 권한이 있는 쪽(1인: 나, 온라인: 서버)만 합니다
+        if (!RunAuthority.HasAuthority || hasTriggeredQuotaReached || runQuotaState == null)
         {
             return;
         }

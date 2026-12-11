@@ -32,5 +32,8 @@ public class RunSessionBootstrapper : MonoBehaviour
         {
             runQuotaState.ResetQuota();
         }
+
+        // 새 런이 시작되면 모든 플레이어의 이어받기 값(체력/수집량)도 함께 비웁니다
+        PrisonerCarryOverStore.ResetAll();
     }
 }

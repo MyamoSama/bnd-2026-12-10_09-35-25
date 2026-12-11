@@ -31,7 +31,7 @@ public class RunStateController : MonoBehaviour
 
         if (escapeZoneController != null)
         {
-            escapeZoneController.OnPrisonerEnteredEscape += HandlePrisonerEnteredEscape;
+            escapeZoneController.OnAllPrisonersEscaped += HandleAllPrisonersEscaped;
         }
     }
 
@@ -44,12 +44,19 @@ public class RunStateController : MonoBehaviour
 
         if (escapeZoneController != null)
         {
-            escapeZoneController.OnPrisonerEnteredEscape -= HandlePrisonerEnteredEscape;
+            escapeZoneController.OnAllPrisonersEscaped -= HandleAllPrisonersEscaped;
         }
     }
 
+    // 런 단계를 바꾸는 것은 권한이 있는 쪽만 합니다.
+    // 온라인에서는 여기서 바뀐 단계를 다른 플레이어에게 전달(동기화)하게 됩니다.
     private void HandleQuotaReached()
     {
+        if (!RunAuthority.HasAuthority)
+        {
+            return;
+        }
+
         if (currentPhase == RunPhase.InProgress)
         {
             SetPhase(RunPhase.QuotaCompleted);
@@ -57,15 +64,15 @@ public class RunStateController : MonoBehaviour
         }
     }
 
-    private void HandlePrisonerEnteredEscape(PrisonerState prisonerState)
+    private void HandleAllPrisonersEscaped()
     {
-        if (currentPhase == RunPhase.FloorCleared)
+        if (!RunAuthority.HasAuthority || currentPhase == RunPhase.FloorCleared)
         {
             return;
         }
 
         SetPhase(RunPhase.FloorCleared);
-        Debug.Log($"[RunStateController] 상태 변경: FloorCleared (진입자: {prisonerState.name})");
+        Debug.Log("[RunStateController] 상태 변경: FloorCleared");
     }
 
     private void SetPhase(RunPhase nextPhase)
